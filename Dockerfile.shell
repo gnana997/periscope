@@ -23,7 +23,7 @@ ARG HELM_VERSION=3.16.3
 
 # ---- Go build ----
 # Build both binaries in one stage to share the module-download cache.
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine@sha256:7a3e50096189ad57c9f9f865e7e4aa8585ed1585248513dc5cda498e2f41812c AS go-builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go-builder
 WORKDIR /src
 
 RUN apk add --no-cache git ca-certificates
