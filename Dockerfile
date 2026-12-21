@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # ---- web build ----
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:3ad34ca6292aec4a91d8ddeb9229e29d9c2f689efd0dd242860889ac71842eba AS web-builder
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web-builder
 WORKDIR /web
 
 # Copy lockfiles first for layer caching, then install. npm ci installs
@@ -13,7 +13,7 @@ COPY web ./
 RUN npm run build
 
 # ---- go build ----
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine@sha256:7a3e50096189ad57c9f9f865e7e4aa8585ed1585248513dc5cda498e2f41812c AS go-builder
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go-builder
 WORKDIR /src
 
 RUN apk add --no-cache git ca-certificates
@@ -71,7 +71,7 @@ RUN set -eux; \
 # Distroless base (glibc) — minimal, no shell, non-root. `base` rather
 # than `static` because session-manager-plugin (copied below) is
 # dynamically linked against glibc.
-FROM gcr.io/distroless/base-debian12:nonroot@sha256:4ae8d0163a6f04d96f36e41324d76f00744f0db7545b6d04039c9e6fa1df77f3 AS runtime
+FROM gcr.io/distroless/base-debian12:nonroot@sha256:7f0c72cd138b442ae0deeb69c08b1acf5525439ba251a49ad93c320a061567e5 AS runtime
 COPY --from=go-builder /out/periscope /periscope
 # session-manager-plugin on PATH for the SSM node shell (#105). Always
 # present (Docker can't conditionally COPY); the feature stays gated by
